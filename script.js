@@ -317,7 +317,7 @@
   /* ------------------------------------------------------------------------
      Safe Photo Mounting (Hero & About) — Missing photos keep placeholders
      ------------------------------------------------------------------------ */
-  function mountSectionPhoto(slotId, src, altText) {
+  function mountSectionPhoto(slotId, src, altText, isHero) {
     var slot = document.getElementById(slotId);
     if (!slot) return;
 
@@ -326,7 +326,10 @@
 
     var img = document.createElement('img');
     img.alt = altText || 'Shri Shanti Event Organizer';
-    img.decoding = 'sync';
+    img.decoding = isHero ? 'sync' : 'async';
+    if (isHero) {
+      img.fetchPriority = 'high';
+    }
 
     var settled = false;
     function markLoaded() {
@@ -525,6 +528,7 @@
       card.appendChild(frame);
       card.appendChild(meta);
       grid.appendChild(card);
+      bindTiltElement(card, 5);
 
       var cleanSrc = String(item.src || '').trim();
       if (cleanSrc) {
@@ -836,16 +840,102 @@
   }
 
   /* ------------------------------------------------------------------------
-     Initialise on DOMContentLoaded
+     60fps GPU-Accelerated 3D Card Tilt & Specular Light
      ------------------------------------------------------------------------ */
-  document.addEventListener('DOMContentLoaded', function () {
+  var tiltEnabled = (function () {
+    if (!window.matchMedia) return false;
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return finePointer && !reducedMotion;
+  })();
+
+  function bindTiltElement(el, maxTilt) {
+    if (!tiltEnabled || !el || el.dataset.tiltBound === '1') return;
+    el.dataset.tiltBound = '1';
+
+    var limit = typeof maxTilt === 'number' ? maxTilt : parseFloat(el.getAttribute('data-tilt-max')) || 5.5;
+    var rect = null;
+    var rafId = 0;
+    var pendingX = 0;
+    var pendingY = 0;
+
+    function applyTilt() {
+      rafId = 0;
+      if (!rect || !rect.width || !rect.height) return;
+      var px = Math.max(0, Math.min(1, (pendingX - rect.left) / rect.width));
+      var py = Math.max(0, Math.min(1, (pendingY - rect.top) / rect.height));
+      var ry = ((px - 0.5) * 2 * limit).toFixed(2);
+      var rx = ((0.5 - py) * 2 * limit).toFixed(2);
+
+      el.style.setProperty('--rx', rx + 'deg');
+      el.style.setProperty('--ry', ry + 'deg');
+      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    }
+
+    el.addEventListener('pointerenter', function () {
+      rect = el.getBoundingClientRect();
+      el.classList.add('is-tilting');
+    }, { passive: true });
+
+    el.addEventListener('pointermove', function (e) {
+      if (!rect) rect = el.getBoundingClientRect();
+      pendingX = e.clientX;
+      pendingY = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyTilt);
+      }
+    }, { passive: true });
+
+    function resetTilt() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      rect = null;
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    }
+
+    el.addEventListener('pointerleave', resetTilt, { passive: true });
+    el.addEventListener('pointercancel', resetTilt, { passive: true });
+  }
+
+  function init3DTilt() {
+    if (!tiltEnabled) return;
+    document.querySelectorAll('[data-tilt]').forEach(function (el) {
+      bindTiltElement(el);
+    });
+    document.querySelectorAll('.service-card').forEach(function (el) {
+      bindTiltElement(el, 6);
+    });
+    document.querySelectorAll('.process-step').forEach(function (el) {
+      bindTiltElement(el, 4.5);
+    });
+    document.querySelectorAll('.instagram-creator-box').forEach(function (el) {
+      bindTiltElement(el, 2.5);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Initialise Immediately When DOM Ready
+     ------------------------------------------------------------------------ */
+  function initApp() {
     initNavigation();
     initConfig();
-    mountSectionPhoto('hero-photo-slot', sitePhotos.hero, sitePhotos.heroAlt);
-    mountSectionPhoto('about-photo-slot', sitePhotos.about, sitePhotos.aboutAlt);
+    mountSectionPhoto('hero-photo-slot', sitePhotos.hero, sitePhotos.heroAlt, true);
+    mountSectionPhoto('about-photo-slot', sitePhotos.about, sitePhotos.aboutAlt, false);
     initGallery();
     initServiceEnquiryLinks();
     initBookingForm();
     initScrollReveal();
-  });
+    init3DTilt();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
 })();

@@ -25,7 +25,9 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="preload" as="image" href="assets/logo-transparent.png" />
+  <link rel="preload" as="image" href="images/hero/hero-celebration.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <script>
     document.documentElement.classList.add('js-enabled');
   </script>
@@ -91,14 +93,23 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero section" id="home">
-      <div class="hero-mandala-bg" aria-hidden="true">
-        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6" />
-          <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="0.75" />
-          <circle cx="200" cy="200" r="95" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 5" />
-          <path d="M200 15 C220 95, 305 180, 385 200 C305 220, 220 305, 200 385 C180 305, 95 220, 15 200 C95 180, 180 95, 200 15 Z" stroke="currentColor" stroke-width="0.75" />
-          <path d="M69 69 C135 110, 265 110, 331 69 C290 135, 290 265, 331 331 C265 290, 135 290, 69 331 C110 265, 110 135, 69 69 Z" stroke="currentColor" stroke-width="0.75" />
-        </svg>
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-mandala-bg">
+          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6" />
+            <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="0.75" />
+            <circle cx="200" cy="200" r="95" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 5" />
+            <path d="M200 15 C220 95, 305 180, 385 200 C305 220, 220 305, 200 385 C180 305, 95 220, 15 200 C95 180, 180 95, 200 15 Z" stroke="currentColor" stroke-width="0.75" />
+            <path d="M69 69 C135 110, 265 110, 331 69 C290 135, 290 265, 331 331 C265 290, 135 290, 69 331 C110 265, 110 135, 69 69 Z" stroke="currentColor" stroke-width="0.75" />
+          </svg>
+        </div>
+        <span class="gold-mote mote-1"></span>
+        <span class="gold-mote mote-2"></span>
+        <span class="gold-mote mote-3"></span>
+        <span class="gold-mote mote-4"></span>
+        <span class="gold-mote mote-5"></span>
+        <span class="gold-mote mote-6"></span>
       </div>
 
       <div class="container hero-grid">
@@ -112,6 +123,12 @@
             <a href="#booking" class="btn btn-primary">Book Your Event</a>
             <a href="#our-work" class="btn btn-outline">View Our Work</a>
           </div>
+          <ul class="hero-highlights" aria-label="Service highlights">
+            <li>Bespoke Themes</li>
+            <li>Festive Lighting</li>
+            <li>Home &amp; Venues</li>
+            <li>Full Planning</li>
+          </ul>
           <div class="hero-ornament" aria-hidden="true">
             <span class="ornament-line"></span>
             <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -123,22 +140,44 @@
         </div>
 
         <div class="hero-media">
-          <div class="arch-frame hero-arch" id="hero-photo-frame">
-            <div class="arch-inner-border" aria-hidden="true"></div>
-            <div class="photo-slot" id="hero-photo-slot">
-              <div class="photo-placeholder">
-                <svg class="placeholder-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M32 10C35 20 43 27 54 32C43 37 35 44 32 54C29 44 21 37 10 32C21 27 29 20 32 10Z" stroke="currentColor" stroke-width="1.2" />
-                  <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" />
-                  <circle cx="32" cy="32" r="3" fill="currentColor" />
+          <div class="hero-3d-stage">
+            <div class="hero-orbital-halo" aria-hidden="true">
+              <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="210" cy="210" r="196" stroke="#B8955A" stroke-width="0.9" stroke-dasharray="6 8" opacity="0.45" />
+                <circle cx="210" cy="210" r="168" stroke="#B8955A" stroke-width="0.6" opacity="0.28" />
+                <circle cx="210" cy="14" r="3" fill="#B8955A" opacity="0.6" />
+                <circle cx="210" cy="406" r="3" fill="#B8955A" opacity="0.6" />
+              </svg>
+            </div>
+            <div class="arch-frame hero-arch tilt-card" id="hero-photo-frame" data-tilt data-tilt-max="5.5">
+              <div class="arch-crest" aria-hidden="true">
+                <svg viewBox="0 0 56 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M28 2C31.5 10 38 15 48 18C38 20 32 23 28 27C24 23 18 20 8 18C18 15 24.5 10 28 2Z" fill="#FAF8F4" stroke="#B8955A" stroke-width="1.3" />
+                  <circle cx="28" cy="17" r="2.2" fill="#4A150F" />
                 </svg>
-                <span class="placeholder-label">Signature Celebration</span>
-                <span class="placeholder-text">Photo coming soon</span>
+              </div>
+              <div class="arch-inner-border" aria-hidden="true"></div>
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <div class="photo-slot" id="hero-photo-slot">
+                <div class="photo-placeholder">
+                  <svg class="placeholder-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 10C35 20 43 27 54 32C43 37 35 44 32 54C29 44 21 37 10 32C21 27 29 20 32 10Z" stroke="currentColor" stroke-width="1.2" />
+                    <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" />
+                    <circle cx="32" cy="32" r="3" fill="currentColor" />
+                  </svg>
+                  <span class="placeholder-label">Signature Celebration</span>
+                  <span class="placeholder-text">Photo coming soon</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <a href="#services" class="hero-scroll-cue" aria-label="Scroll to services">
+        <span class="scroll-cue-text">Explore Services</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <!-- Thin Gold Divider -->
@@ -428,8 +467,15 @@
     <section class="about section" id="about">
       <div class="container about-grid">
         <div class="about-media" data-reveal>
-          <div class="arch-frame about-arch" id="about-photo-frame">
+          <div class="arch-frame about-arch tilt-card" id="about-photo-frame" data-tilt data-tilt-max="4.5">
+            <div class="arch-crest" aria-hidden="true">
+              <svg viewBox="0 0 56 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 2C31.5 10 38 15 48 18C38 20 32 23 28 27C24 23 18 20 8 18C18 15 24.5 10 28 2Z" fill="#FAF8F4" stroke="#B8955A" stroke-width="1.3" />
+                <circle cx="28" cy="17" r="2.2" fill="#4A150F" />
+              </svg>
+            </div>
             <div class="arch-inner-border" aria-hidden="true"></div>
+            <div class="tilt-sheen" aria-hidden="true"></div>
             <div class="photo-slot" id="about-photo-slot">
               <div class="photo-placeholder">
                 <svg class="placeholder-motif" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -756,8 +802,8 @@
   <!-- Gentle Notice Toast -->
   <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="config.js?v=5"></script>
-  <script src="gallery.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="config.js?v=7"></script>
+  <script src="gallery.js?v=7"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
